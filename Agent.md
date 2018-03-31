@@ -1,1 +1,35 @@
-[creation]
+The Agent is a *Visual Basic Script* that runs on the infected host.
+
+The Script connects to an *SMB Share* that is Served by the *Handler*.
+
+It actually doesn't issue a `net use` command, but just uses the `UNC Path` of the Share (`\\hostname\ShareName\<files>`) for every file operation. This is to **avoid mounting the remote Share to a Drive Letter** (like `net use Z: \\hostname\ShareName\` would do).
+
+### Upon Execution
+The script does execute in a *linear fashion* and **exits** (there is no loop in place). It runs through a routine is roughly explained below:
+
+----
+* Is there a directory with name `projectName` in the Share (`\\hostname\ShareName\`)? 
+  * *NO* -> Create it
+
+* Is there a directory with name `<hostname>-<prim_MAC>` in the `projectName` directory?
+  * *NO* -> Create it
+
+* Is there a file at `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\` named `checkin.dat`?
+  * *NO* -> Create it and write the output of `time /t` and `date /t` in there.
+
+* Is there a file at `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\` named `info.dat`?
+  * *NO* -> Create it and write the output of `systeminfo` in there.
+
+* Write *Zero* bytes to the file `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\ping.dat`
+  * To change the modification time of the file
+
+* Is there a file at `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\` named `exec.dat`?
+  * *NO* -> Exit
+
+* Read the `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\exec.dat` and execute the text contents (**not the file**) with `cmd.exe /c <contents>`
+
+* Write the Command's output in `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\output.dat`
+
+* Exit
+----
+
