@@ -30,7 +30,7 @@ The *SMB Share* develops a directory structure like below:
 
 Using a command like:
 ```bash
-tar cvf Assessment.tar Shared/
+$ tar cvf Assessment.tar Shared/
 ```
 will **archive** all commands and responses along with *pwn times* and *system information* for **ALL Agents**.
 
