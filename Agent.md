@@ -5,7 +5,7 @@ The Script connects to an *SMB Share* that is Served by the *Handler*.
 It actually doesn't issue a `net use` command, but just uses the `UNC Path` of the Share (`\\hostname\ShareName\<files>`) for every file operation. This is to **avoid mounting the remote Share to a Drive Letter** (like `net use Z: \\hostname\ShareName\` would do).
 
 ### Upon Execution
-The script does execute in a *linear fashion* and **exits** (there is no loop in place). It runs through a routine is roughly explained below:
+The script does execute in a *linear fashion* and **exits** (there is no loop in place). It runs through a routine that is roughly explained below:
 
 ----
 
