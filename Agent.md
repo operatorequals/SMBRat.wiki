@@ -8,7 +8,8 @@ It actually doesn't issue a `net use` command, but just uses the `UNC Path` of t
 The script does execute in a *linear fashion* and **exits** (there is no loop in place). It runs through a routine is roughly explained below:
 
 ----
-* Is there a directory with name `projectName` in the Share (`\\hostname\ShareName\`)? 
+
+* Is there a directory with name `projectName` in the Share (`\\hostname\ShareName\`)?
   * *NO* -> Create it
 
 * Is there a directory with name `<hostname>-<prim_MAC>` in the `projectName` directory?
