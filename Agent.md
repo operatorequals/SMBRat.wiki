@@ -17,27 +17,27 @@ The script does execute in a *linear fashion* and **exits** (there is no loop in
 
 ----
 
-* Is there a directory with name `projectName` in the Share (`\\hostname\ShareName\`)?
+* Is there a directory with name `ProjectName` in the Share (`ServerName`\`ShareName\`)?
   * *NO* -> Create it
 
-* Is there a directory with name `<hostname>-<prim_MAC>` in the `projectName` directory?
+* Is there a directory with name `<hostname>-<prim_MAC>` in the `ProjectName` directory?
   * *NO* -> Create it
 
-* Is there a file at `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\` named `checkin.dat`?
+* Is there a file at `ServerName`\\`ShareName`\\`ProjectName`\\`<hostname>-<username>-<prim_MAC>`\\ named `checkin.dat`?
   * *NO* -> Create it and write the output of `time /t` and `date /t` in there.
 
 * Is there a file at `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\` named `info.dat`?
   * *NO* -> Create it and write the output of `systeminfo` in there.
 
-* Write *Zero* bytes to the file `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\ping.dat`
+* Write *Zero* bytes to the file `ServerName`\\`ShareName`\\`ProjectName`\\`<hostname>-<username>-<prim_MAC>`\\ping.dat`
   * To change the modification time of the file
 
-* Is there a file at `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\` named `exec.dat`?
+* Is there a file at `ServerName`\\`ShareName`\\`ProjectName`\\`<hostname>-<username>-<prim_MAC>`\\ named `exec.dat`?
   * *NO* -> Exit
 
-* Read the `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\exec.dat` and execute the text contents (**not the file**) with `cmd.exe /c <contents>`
+* Read the `ServerName`\\`ShareName`\\`ProjectName`\\`<hostname>-<username>-<prim_MAC>`\\`exec.dat` and execute the text contents (**not the file**) with `cmd.exe /c <contents>`
 
-* Write the Command's output in `\\remote_host\ShareName\projectName\<hostname>-<prim_MAC>\output.dat`
+* Write the Command's output in `ServerName`\\`ShareName`\\`ProjectName`\\`<hostname>-<username>-<prim_MAC>`\\`output.dat`
 
 * Exit
 ----
