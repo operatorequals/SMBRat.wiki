@@ -4,6 +4,14 @@ The Script connects to an *SMB Share* that is Served by the *Handler*.
 
 It actually doesn't issue a `net use` command, but just uses the `UNC Path` of the Share (`\\hostname\ShareName\<files>`) for every file operation. This is to **avoid mounting the remote Share to a Drive Letter** (like `net use Z: \\hostname\ShareName\` would do).
 
+### Configuration
+You have to change the top 3 lines of the VBS Agent to match your setup:
+```vb
+ServerName = "\\172.16.47.191"    <-- Whatever you do - keep the "\\"
+ShareName = "D$"                  <-- Make it easy to blend in the rest of SMB traffic
+ProjectName = "projectName"       <-- Arbitrary name for the Pentest you are working on
+```
+
 ### Upon Execution
 The script does execute in a *linear fashion* and **exits** (there is no loop in place). It runs through a routine that is roughly explained below:
 
