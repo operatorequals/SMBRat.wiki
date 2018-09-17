@@ -17,7 +17,7 @@ The script does execute in a *linear fashion* and **exits** (there is no loop in
 
 ----
 
-* Is there a directory with name `ProjectName` in the Share (`ServerName`\`ShareName\`)?
+* Is there a directory with name `ProjectName` in the Share (`ServerName`\\`ShareName\`)?
   * *NO* -> Create it
 
 * Is there a directory with name `<hostname>-<prim_MAC>` in the `ProjectName` directory?
