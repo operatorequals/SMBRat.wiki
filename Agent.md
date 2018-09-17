@@ -7,9 +7,9 @@ It actually doesn't issue a `net use` command, but just uses the `UNC Path` of t
 ### Configuration
 You have to change the top 3 lines of the VBS Agent to match your setup:
 ```vb
-ServerName = "\\172.16.47.191"    <-- Whatever you do - keep the "\\"
-ShareName = "D$"                  <-- Make it easy to blend in the rest of SMB traffic
-ProjectName = "projectName"       <-- Arbitrary name for the Pentest you are working on
+ServerName = "\\172.16.47.191"  <-- Whatever you do - keep the "\\"
+ShareName = "D$"                <-- Make it easy to blend in the rest of SMB traffic
+ProjectName = "projectName"     <-- Arbitrary name for the Pentest you are working on
 ```
 
 ### Upon Execution
