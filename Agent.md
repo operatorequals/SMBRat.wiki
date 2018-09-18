@@ -56,14 +56,15 @@ echo "Loop" >> agent.vbs
 The `$DELAY` is in milliseconds.
 
 
-If you would like some *JITTER* to go with that:
+If you would like some *JITTER* Percentage to go with that (Cobalt Strike `sleep 10 20` style):
 ```bash
-JITTER=100
-DELAY=1000
-echo "Do While True" > agent.vbs
+DELAY=10000  # A 10 second sleep (in milliseconds)
+JITTER=20    # A 20% Jitter on the 10 seconds (sleeping randomly between 8 and 12 seconds) 
+echo "JitMillis = $DELAY * $JITTER * 0.01" > agent.vbs
+echo "Do While True" >> agent.vbs
 curl "https://raw.githubusercontent.com/operatorequals/SMBRat/master/agent.vbs" >> agent.vbs
 echo "randomize" >> agent.vbs
-echo "  WScript.Sleep $DELAY+Int(($JITTER+$JITTER+1)*Rnd-$JITTER)" >> agent.vbs
+echo "  WScript.Sleep $DELAY+Int((JitMillis+JitMillis+1)*Rnd-JitMillis)" >> agent.vbs
 echo "Loop" >> agent.vbs
 ```
 *Doing maths in VBS is a pain, so I did for you*
